@@ -81,6 +81,9 @@ target_sources(otfcc_lib
 
 add_subdirectory(dep)
 target_link_libraries(otfcc_lib PUBLIC otfcc_lib_dep)
+if(UNIX AND NOT APPLE)
+  target_link_libraries(otfcc_lib PRIVATE m)
+endif()
 
 target_compile_features(otfcc_lib PRIVATE c_std_11)
 set_target_properties(otfcc_lib PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
